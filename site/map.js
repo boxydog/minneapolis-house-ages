@@ -432,7 +432,7 @@
     tip.hidden = best < 0;
     if (best >= 0) {
       const built = yearOf[best] === 1900 ? 'listed as 1900' : `built ${yearOf[best]}`;
-      const homes = isApartment[best] && units[best] > 1 ? `, ${units[best]} homes` : '';
+      const homes = isApartment[best] && units[best] > 1 ? `, ${units[best]}-unit building` : '';
       tip.textContent = `${address(best)}, ${built}${homes}\n${rankOnBlock(best)}`;
       const half = tip.offsetWidth / 2 + 6;
       tip.style.left = `${clamp(screenX(xy[best * 2]), half, Math.max(half, width - half))}px`;
