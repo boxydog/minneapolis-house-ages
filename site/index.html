@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minneapolis, house by house</title>
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<aside>
+  <h1>Minneapolis, house by house</h1>
+
+  <div id="find">
+    <label for="address">Find an address</label>
+    <input id="address" type="text" placeholder="Such as 3515 Garfield" autocomplete="off"
+      role="combobox" aria-expanded="false" aria-controls="matches">
+    <ul id="matches" role="listbox" hidden></ul>
+  </div>
+  <label for="neighborhood">Go to a neighborhood</label>
+  <select id="neighborhood"><option value="">Whole city</option></select>
+
+  <div id="time">
+    <button id="play" type="button"></button>
+    <div><strong id="year"></strong><span id="count"></span></div>
+  </div>
+  <input id="scrub" type="range" step="0.01" aria-label="Year">
+  <p id="newest" aria-live="off"></p>
+
+  <div id="kinds" role="group" aria-label="Kind of building">
+    <button type="button">All</button><button type="button">Houses</button><button type="button">Apartments</button>
+  </div>
+  <div id="key">
+    <div><h2>Darker is older</h2><span>Click a period to see only it</span></div>
+    <button id="everything" type="button" hidden>Show all</button>
+  </div>
+  <div id="eras" role="group" aria-label="Show only one period"></div>
+  <p class="quiet" id="hint">Up close, a green outline marks the oldest on each block.</p>
+
+  <p class="quiet">Only buildings still standing. Houses have one to three homes. Apartments include condos
+    and co-ops, drawn larger the more homes they have. The city lists far more buildings as 1900
+    than any year near it, so that date is probably often a guess.
+    Data: <a href="https://opendata.minneapolismn.gov/">City of Minneapolis</a>, 2026.</p>
+</aside>
+<div id="stage">
+  <canvas id="map" role="img" aria-label="Map of Minneapolis homes, colored by when each was built"></canvas>
+  <div id="zoom">
+    <button id="closer" type="button" aria-label="Zoom in">+</button>
+    <button id="farther" type="button" aria-label="Zoom out">&minus;</button>
+  </div>
+  <div id="tip" hidden></div>
+</div>
+<script src="basemap.js"></script>
+<script src="buildings.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
